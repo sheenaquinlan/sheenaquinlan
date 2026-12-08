@@ -1,98 +1,323 @@
-:root {
-  --bg: #FBF6E9;
-  --text: #58402E;
-  --heading: #43593B;
-  --nav-bg: #58402E;
-  --border: #ACAD79;
-  --link-hover: #7CC1E7;
-  --highlight: #F2D17E;
+/* ============================================================
+   Sheena's site — "Early morning" theme
+   Colours change with the visitor's local time of day.
+   The time is set on <html data-time="..."> by script.js.
+   ============================================================ */
+
+:root,
+:root[data-time="dawn"] {          /* 5am – 9am */
+  --bg: #F7F1EA;
+  --surface: #FFFBF6;
+  --ink: #1F2A44;
+  --ink-soft: #6E6460;
+  --accent: #C9714F;
+  --accent-soft: #F1D3C4;
+  --line: #E6DBD0;
+  --sun: #F0A882;
+  --sky: #F9E3D6;
 }
+
+:root[data-time="day"] {           /* 9am – 5pm */
+  --bg: #F5F3EE;
+  --surface: #FFFFFF;
+  --ink: #1E2B3A;
+  --ink-soft: #5F6670;
+  --accent: #3E7C8C;
+  --accent-soft: #D6E8EC;
+  --line: #E2E0DA;
+  --sun: #F2C46D;
+  --sky: #E3EEF2;
+}
+
+:root[data-time="dusk"] {          /* 5pm – 9pm */
+  --bg: #F3E9E4;
+  --surface: #FBF5F2;
+  --ink: #2E2440;
+  --ink-soft: #6F6274;
+  --accent: #A8577A;
+  --accent-soft: #EBD3DE;
+  --line: #E3D5D2;
+  --sun: #E58B6B;
+  --sky: #EED7D6;
+}
+
+:root[data-time="night"] {         /* 9pm – 5am */
+  --bg: #1E1B2B;
+  --surface: #27233A;
+  --ink: #EEE9F5;
+  --ink-soft: #A9A1BC;
+  --accent: #E7B96A;
+  --accent-soft: #3A3350;
+  --line: #36304A;
+  --sun: #E9E2CF;              /* the moon */
+  --sky: #2A2540;
+}
+
+/* ---------- Base ---------- */
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
 
 body {
-  font-family: 'Inter', Arial, sans-serif;
   margin: 0;
-  padding: 0;
-  background-color: var(--bg);
-  color: var(--text);
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "DM Sans", system-ui, -apple-system, sans-serif;
+  font-size: 17px;
+  line-height: 1.7;
+  transition: background-color 1.2s ease, color 1.2s ease;
 }
 
-header {
-  background-color: var(--nav-bg);
-  padding: 1rem 2rem;
+h1, h2, h3 {
+  font-family: "Fraunces", Georgia, serif;
+  font-weight: 400;
+  line-height: 1.2;
+  margin: 0;
+}
+
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+.wrap {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.label {
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  margin: 0 0 16px;
+}
+
+/* ---------- Nav ---------- */
+
+.nav {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  padding: 28px 0;
 }
-.logo {
-  color: #fff;
-  font-weight: bold;
-  font-size: 1.2rem;
+
+.nav .name {
+  font-family: "Fraunces", Georgia, serif;
+  font-size: 20px;
+  color: var(--ink);
 }
-nav a {
-  color: #fff;
+
+.nav ul {
+  display: flex;
+  gap: 28px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.nav ul a { color: var(--ink-soft); font-size: 15px; }
+.nav ul a:hover,
+.nav ul a[aria-current="page"] { color: var(--ink); text-decoration: none; }
+
+/* ---------- Hero ---------- */
+
+.hero {
+  position: relative;
+  padding: 72px 0 96px;
+}
+
+.sky {
+  position: absolute;
+  right: 0;
+  top: 40px;
+  width: 220px;
+  height: 160px;
+  border-radius: 110px 110px 0 0;
+  background: var(--sky);
+  overflow: hidden;
+  border-bottom: 1px solid var(--line);
+  transition: background-color 1.2s ease;
+}
+
+.sun {
+  position: absolute;
+  left: 50%;
+  width: 56px;
+  height: 56px;
+  margin-left: -28px;
+  border-radius: 50%;
+  background: var(--sun);
+  bottom: var(--sun-y, 40px);       /* set by script.js */
+  transition: bottom 2s ease, background-color 1.2s ease;
+}
+
+.greeting {
+  color: var(--accent);
+  font-size: 15px;
+  margin: 0 0 18px;
+}
+
+.hero h1 {
+  font-size: clamp(36px, 6vw, 58px);
+  max-width: 620px;
+}
+
+.hero .intro {
+  max-width: 560px;
+  color: var(--ink-soft);
+  font-size: 19px;
+  margin: 24px 0 0;
+}
+
+/* ---------- Morning ritual strip ---------- */
+
+.ritual {
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  padding: 28px 0;
+}
+
+.ritual ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 28px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  counter-reset: step;
+}
+
+.ritual li {
+  counter-increment: step;
+  color: var(--ink);
+}
+
+.ritual li::before {
+  content: counter(step, decimal-leading-zero);
+  font-size: 12px;
+  color: var(--accent);
+  margin-right: 8px;
+}
+
+/* ---------- Right now ---------- */
+
+.now {
+  padding: 80px 0 40px;
+}
+
+.now-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 28px 32px;
+}
+
+.now-card ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.now-card li {
+  display: grid;
+  grid-template-columns: 110px 1fr;
+  gap: 16px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.now-card li:last-child { border-bottom: none; }
+
+.now-card .what { color: var(--ink-soft); font-size: 15px; }
+
+.now-card .updated {
+  margin: 16px 0 0;
+  font-size: 14px;
+  color: var(--ink-soft);
+}
+
+/* ---------- Selected work ---------- */
+
+.work {
+  padding: 40px 0 80px;
+}
+
+.work-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+}
+
+.card {
+  display: block;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 24px;
+  color: var(--ink);
+  transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.card:hover {
+  transform: translateY(-3px);
+  border-color: var(--accent);
   text-decoration: none;
-  margin-left: 1.5rem;
-  font-weight: 500;
-}
-nav a:hover {
-  color: var(--link-hover);
-}
-main {
-  max-width: 800px;
-  margin: 2rem auto;
-  padding: 0 1rem;
 }
 
-h1, h2 {
-  font-family: 'Fraunces', Georgia, serif;
-  color: var(--heading);
-}
-
-.values {
-  display: flex;
-  flex-direction: column;
-  gap: 1.5rem;
-  margin-top: 2rem;
-}
-.value {
-  border-left: 3px solid var(--border);
-  padding-left: 1rem;
-}
-.value h2 {
-  font-size: 1.1rem;
-  margin-bottom: 0.3rem;
-}
-.projects {
-  display: flex;
-  flex-direction: column;
-  gap: 2rem;
-  margin-top: 2rem;
-}
-.project-card {
-  border-left: 3px solid var(--border, #ACAD79);
-  padding-left: 1rem;
-}
-.project-card h2 {
-  font-size: 1.15rem;
-  margin-bottom: 0.5rem;
-}
-.project-link, .cv-download {
+.tag {
   display: inline-block;
-  margin-top: 0.5rem;
-  color: var(--heading, #43593B);
-  font-weight: 600;
-  text-decoration: none;
+  background: var(--accent-soft);
+  color: var(--ink);
+  font-size: 12px;
+  padding: 3px 10px;
+  border-radius: 20px;
+  margin-bottom: 14px;
 }
-.project-link:hover, .cv-download:hover {
-  color: var(--link-hover, #7CC1E7);
+
+.card h3 { font-size: 21px; margin-bottom: 8px; }
+.card p  { margin: 0; color: var(--ink-soft); font-size: 15px; line-height: 1.6; }
+
+/* ---------- Footer ---------- */
+
+.footer {
+  border-top: 1px solid var(--line);
+  padding: 40px 0 56px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 16px;
+  color: var(--ink-soft);
+  font-size: 15px;
 }
-.cv-section {
-  margin-top: 3rem;
-  border-top: 1px solid var(--border, #ACAD79);
-  padding-top: 1.5rem;
+
+.footer ul {
+  display: flex;
+  gap: 24px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
 }
-.cv-download {
-  border: 1px solid var(--border, #ACAD79);
-  padding: 0.5rem 1rem;
-  border-radius: 4px;
+
+/* ---------- Small screens ---------- */
+
+@media (max-width: 640px) {
+  .nav { flex-direction: column; align-items: flex-start; gap: 12px; }
+  .nav ul { gap: 20px; }
+  .sky { position: relative; top: 0; width: 160px; height: 110px; margin-bottom: 32px; }
+  .sun { width: 40px; height: 40px; margin-left: -20px; }
+  .hero { padding-top: 24px; }
+  .now-card { padding: 20px; }
+  .now-card li { grid-template-columns: 1fr; gap: 2px; }
+}
+
+/* Respect people who prefer less motion */
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; scroll-behavior: auto !important; }
 }

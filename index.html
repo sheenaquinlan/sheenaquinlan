@@ -1,29 +1,116 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
+<html lang="en" data-time="dawn">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Sheena's Digital Garden</title>
+  <title>Sheena Quinlan</title>
+  <meta name="description" content="Sheena Quinlan: psychology and disruptive tech graduate working on sleep, behaviour change, and calm technology.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&family=Fraunces:opsz,wght@9..144,400;9..144,500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-  <header>
-    <div class="logo">🌱 Sheena's Garden</div>
-    <nav>
-      <a href="index.html">Home</a>
-      <a href="about.html">About Me</a>
-      <a href="gallery.html">Pics</a>
-      <a href="thoughts.html">Daily Thoughts</a>
-      <a href="projects.html">Projects & CV</a>
+  <div class="wrap">
+
+    <nav class="nav">
+      <a href="index.html" class="name">Sheena Quinlan</a>
+      <ul>
+        <li><a href="now.html">Now</a></li>
+        <li><a href="projects.html">Work</a></li>
+        <li><a href="about.html">About</a></li>
+      </ul>
     </nav>
-  </header>
 
-  <main>
-    <h1>Welcome to My Digital Garden 🌱</h1>
-    <p>Psychology + Disruptive Tech graduate exploring human behavior, user experience, and new tech.</p>
-  </main>
+    <!-- HERO -->
+    <header class="hero">
+      <div class="sky" aria-hidden="true"><div class="sun"></div></div>
 
+      <p class="greeting">Good morning.</p>
+      <!-- Make this line yours: say it the way you'd say it out loud -->
+      <h1>I wake up early to do nothing for an hour.</h1>
+      <p class="intro">
+        Then I spend a lot of the day thinking about why people don't sleep.
+        I'm Sheena, a psychology and disruptive tech graduate interested in
+        behaviour change, sleep, and technology that calms people down
+        instead of winding them up.
+      </p>
+    </header>
+
+    <!-- MORNING RITUAL -->
+    <section class="ritual" aria-label="My morning">
+      <p class="label">How my day starts</p>
+      <ol>
+        <li>No phone</li>
+        <li>Outside for a minute</li>
+        <li>Warm water</li>
+        <li>Yogurt bowl and coffee, in bed</li>
+        <li>A slow walk</li>
+      </ol>
+    </section>
+
+    <!-- RIGHT NOW -->
+    <section class="now">
+      <p class="label">Right now</p>
+      <div class="now-card">
+        <ul>
+          <li>
+            <span class="what">Building</span>
+            <span>An interview prep app that matches your CV to a job description and suggests questions to practise.</span>
+          </li>
+          <li>
+            <span class="what">Looking for</span>
+            <span>Roles in digital health, where psychology meets product.</span>
+          </li>
+          <li>
+            <span class="what">Reading</span>
+            <!-- Swap in whatever you're actually reading -->
+            <span><a href="now.html">Article title goes here</a></span>
+          </li>
+        </ul>
+        <p class="updated">Updated December 2026 · <a href="now.html">More on my now page →</a></p>
+      </div>
+    </section>
+
+    <!-- SELECTED WORK -->
+    <section class="work">
+      <div class="work-head">
+        <p class="label">Selected work</p>
+        <a href="projects.html">All work and CV →</a>
+      </div>
+      <div class="cards">
+        <a class="card" href="projects.html">
+          <span class="tag">Behaviour change</span>
+          <h3>SleepSync</h3>
+          <p>A digital sleep intervention for young adults, built on the COM-B model. It ties sleep to how sharp you feel tomorrow, not to a score.</p>
+        </a>
+        <a class="card" href="https://github.com/sheenaquinlan/interview-prep-app">
+          <span class="tag">Built it</span>
+          <h3>Interview prep app</h3>
+          <p>Paste in your CV and a job description. Get matching feedback, CV tips, and interview questions tailored to the role.</p>
+        </a>
+        <a class="card" href="projects.html">
+          <span class="tag">Research</span>
+          <h3>Empathy for animals</h3>
+          <p>My dissertation: does how you treat animals predict how you treat people? With 112 participants, it did.</p>
+        </a>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span>© 2026 Sheena Quinlan</span>
+      <ul>
+        <!-- Replace the # with your real links -->
+        <li><a href="#">Email</a></li>
+        <li><a href="#">LinkedIn</a></li>
+        <li><a href="https://github.com/sheenaquinlan">GitHub</a></li>
+        <li><a href="#">CV</a></li>
+      </ul>
+    </footer>
+
+  </div>
+
+  <script src="script.js"></script>
 </body>
 </html>
