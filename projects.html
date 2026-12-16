@@ -1,51 +1,96 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-time="dawn">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Projects & CV - Sheena's Digital Garden</title>
-  <link rel="stylesheet" href="style.css">
+  <title>Work · Sheena Quinlan</title>
+  <meta name="description" content="Selected work and CV: sleep, behaviour change, and technology.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&family=Fraunces:opsz,wght@9..144,400;9..144,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
-  <header>
-    <div class="logo">🌱 Sheena's Garden</div>
-    <nav>
-      <a href="index.html">Home</a>
-      <a href="about.html">About Me</a>
-      <a href="gallery.html">Pics</a>
-      <a href="thoughts.html">Daily Thoughts</a>
-      <a href="projects.html">Projects & CV</a>
+
+  <div class="wrap">
+
+    <nav class="nav">
+      <a href="index.html" class="name">Sheena Quinlan</a>
+      <ul>
+        <li><a href="now.html">Now</a></li>
+        <li><a href="projects.html" aria-current="page">Work</a></li>
+        <li><a href="about.html">About</a></li>
+      </ul>
     </nav>
-  </header>
-  <main>
-    <h1>Projects & CV</h1>
-    <p>A few pieces of work that reflect how I think and what I care about — psychology, behaviour change, and where technology fits into both.</p>
 
-    <section class="projects">
-      <div class="project-card">
-        <h2>SleepSync — A Digital Intervention for Sleep Behaviour in Young Adults</h2>
-        <p>Most sleep interventions rely on education or strict schedules — and both tend to fail. I designed SleepSync, a digital intervention concept grounded in the COM-B model of behaviour change, that instead targets why young adults skip sleep in the first place: bedtime procrastination, late-night phone use, and the belief that sleep is "unproductive." Rather than tracking sleep scores (which research shows can backfire into anxiety-driven "orthosomnia"), SleepSync links behaviour directly to next-day cognitive performance, reframing sleep as something that pays off immediately, not just eventually.</p>
-        <a class="project-link" href="assets/SleepSync-Proposal.pdf" target="_blank" rel="noopener">Read the full proposal (PDF)</a>
-      </div>
+    <header class="page-head">
+      <p class="label">Work</p>
+      <h1>Psychology, behaviour change, and where technology fits into both.</h1>
+    </header>
 
-      <div class="project-card">
-        <h2>Social Robots as Behaviour-Change Agents — Autonomy and Legal Accountability</h2>
-        <p>This case study looks at what happens when a humanoid robot successfully changes someone's behaviour — and who's responsible if it goes wrong. Using a real pilot study where a social robot reduced high-calorie snacking by over 50%, I examined the ethical tension between effective behavioural influence and genuine human autonomy, and traced how current EU AI and liability law fails to clearly assign responsibility when harm emerges gradually through influence rather than a single failure. I proposed concrete design and regulatory fixes — including built-in reflective prompts and binding, not voluntary, accountability rules.</p>
-        <a class="project-link" href="assets/Social-Robots-Case-Study.pdf" target="_blank" rel="noopener">Read the full case study (PDF)</a>
-      </div>
+    <!-- CHECK: the PDF links below are guesses. Copy the real hrefs from your old projects.html -->
 
-      <div class="project-card">
-        <h2>Empathy for Animals — Predicting Prosocial Behaviour, Personality, and Narcissism</h2>
-        <p>My dissertation asked a simple question with a surprisingly clear answer: does how someone treats animals predict how they treat people? Surveying 112 young adults, I found that empathy toward animals significantly predicted higher prosocial behaviour and agreeableness, and lower narcissism — suggesting concern for animals isn't a separate trait, but part of a broader empathic orientation. It was my first time running a full quantitative study end to end: designing the survey, collecting and cleaning real data, and running the regression analyses myself in SPSS.</p>
-        <a class="project-link" href="assets/Empathy-Dissertation.pdf" target="_blank" rel="noopener">Read the full dissertation (PDF)</a>
+    <article class="case">
+      <span class="tag">Behaviour change</span>
+      <h2>SleepSync</h2>
+      <p class="sub">A digital intervention for sleep behaviour in young adults</p>
+      <p>Most sleep interventions rely on education or strict schedules, and both tend to fail. I designed SleepSync, a digital intervention concept grounded in the COM-B model of behaviour change, that instead targets why young adults skip sleep in the first place: bedtime procrastination, late-night phone use, and the belief that sleep is "unproductive."</p>
+      <p>Rather than tracking sleep scores (which research shows can backfire into anxiety-driven "orthosomnia"), SleepSync links behaviour directly to next-day cognitive performance, reframing sleep as something that pays off immediately, not just eventually.</p>
+      <a class="more" href="assets/sleepsync.pdf">Read the full proposal (PDF) →</a>
+    </article>
+
+    <article class="case">
+      <span class="tag">Built it</span>
+      <h2>Interview prep app</h2>
+      <p class="sub">A web app for matching your CV to a job</p>
+      <p>Paste in your CV and a job description. The app gives matching feedback, CV tips, and interview questions tailored to the role.</p>
+      <a class="more" href="https://github.com/sheenaquinlan/interview-prep-app">See it on GitHub →</a>
+    </article>
+
+    <article class="case">
+      <span class="tag">Ethics &amp; law</span>
+      <h2>Social Robots as Behaviour-Change Agents</h2>
+      <p class="sub">Autonomy and legal accountability</p>
+      <p>This case study looks at what happens when a humanoid robot successfully changes someone's behaviour, and who's responsible if it goes wrong. Using a real pilot study where a social robot reduced high-calorie snacking by over 50%, I examined the ethical tension between effective behavioural influence and genuine human autonomy.</p>
+      <p>I traced how current EU AI and liability law fails to clearly assign responsibility when harm emerges gradually through influence rather than a single failure, and proposed concrete design and regulatory fixes, including built-in reflection prompts and binding, not voluntary, accountability rules.</p>
+      <a class="more" href="assets/social-robots.pdf">Read the full case study (PDF) →</a>
+    </article>
+
+    <article class="case">
+      <span class="tag">Research</span>
+      <h2>Empathy for Animals</h2>
+      <p class="sub">Predicting prosocial behaviour, personality, and narcissism</p>
+      <p>My dissertation asked a simple question with a surprisingly clear answer: does how someone treats animals predict how they treat people? Surveying 112 young adults, I found that empathy toward animals significantly predicted higher prosocial behaviour and agreeableness, and lower narcissism, suggesting concern for animals isn't a separate trait, but part of a broader prosocial orientation.</p>
+      <p>It was my first time running a full quantitative study end to end: designing the survey, collecting and cleaning real data, and running the regression analyses myself in SPSS.</p>
+      <a class="more" href="assets/dissertation.pdf">Read the full dissertation (PDF) →</a>
+    </article>
+
+    <section class="cv" id="cv">
+      <p class="label">CV</p>
+      <div class="now-card">
+        <ul>
+          <li><span class="what">Education</span><span>BSc Psychology + Disruptive Tech</span></li>
+          <li><span class="what">Currently</span><span>Therapist running guided sleep sessions</span></li>
+          <li><span class="what">Skills</span><span>Behaviour change (COM-B), survey design, SPSS, HTML/CSS/JS</span></li>
+          <li><span class="what">Looking for</span><span>Roles in digital health</span></li>
+        </ul>
+        <!-- CHECK: point this at your real CV file in assets/ -->
+        <a class="btn" href="assets/cv.pdf" download>Download my CV (PDF)</a>
       </div>
     </section>
 
-    <section class="cv-section">
-      <h2>CV</h2>
-      <p>Psychology + Disruptive Tech graduate, Dublin City University.</p>
-      <a class="cv-download" href="assets/Sheena-CV.pdf" target="_blank" rel="noopener" download>Download CV (PDF)</a>
-    </section>
-  </main>
+    <footer class="footer">
+      <span>© 2026 Sheena Quinlan</span>
+      <ul>
+        <li><a href="#">Email</a></li>
+        <li><a href="#">LinkedIn</a></li>
+        <li><a href="https://github.com/sheenaquinlan">GitHub</a></li>
+        <li><a href="#cv">CV</a></li>
+      </ul>
+    </footer>
+
+  </div>
+
+  <script src="script.js?v=3"></script>
 </body>
 </html>
