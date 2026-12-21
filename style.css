@@ -427,3 +427,49 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
   .value, .read { grid-template-columns: 1fr; gap: 4px; }
   .page-head { padding-top: 24px; }
 }
+
+
+/* About: photos */
+
+.life {
+  border-top: 1px solid var(--line);
+  padding: 64px 0 80px;
+}
+
+.life h2 { font-size: 30px; margin-bottom: 32px; }
+
+.photos {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 36px 20px;
+}
+
+.photos figure { margin: 0; }
+
+.photos img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  border-radius: 16px;
+}
+
+.photos figcaption {
+  margin-top: 12px;
+  color: var(--ink-soft);
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.photos strong {
+  display: block;
+  color: var(--ink);
+  font-family: "Fraunces", Georgia, serif;
+  font-size: 18px;
+  font-weight: 400;
+}
+
+@media (max-width: 640px) {
+  .photos { grid-template-columns: repeat(2, 1fr); gap: 28px 14px; }
+}
